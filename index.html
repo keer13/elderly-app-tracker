@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elderly Care Companion</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>🏥 Care Companion</h1>
+        <div class="current-time" id="currentTime"></div>
+    </header>
+
+    <!-- Emergency SOS Button (Always Visible) -->
+    <div class="sos-container">
+        <button class="sos-button" id="sosButton">
+            🚨 EMERGENCY SOS
+        </button>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <button class="nav-btn active" data-section="dashboard">
+            🏠 Home
+        </button>
+        <button class="nav-btn" data-section="medications">
+            💊 Medicines
+        </button>
+        <button class="nav-btn" data-section="health">
+            ❤️ Health
+        </button>
+        <button class="nav-btn" data-section="settings">
+            ⚙️ Settings
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <h2>Welcome Back! 👋</h2>
+            
+            <div class="wellness-quote" id="dailyQuote">
+                "Health is the greatest gift, contentment the greatest wealth."
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>📋 Today's Medicines</h3>
+                    <div id="todayMedsList" class="med-summary"></div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Recent Health Records</h3>
+                    <div id="recentHealthData" class="health-summary"></div>
+                </div>
+
+                <div class="card">
+                    <h3>👤 Emergency Contact</h3>
+                    <div id="emergencyContactDisplay" class="contact-info">
+                        <p>Not set yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medications Section -->
+        <section id="medications" class="section">
+            <h2>💊 Medication Manager</h2>
+            
+            <div class="card">
+                <h3>Add New Medicine</h3>
+                <form id="medForm" class="form">
+                    <div class="form-group">
+                        <label for="medName">Medicine Name</label>
+                        <input type="text" id="medName" required placeholder="e.g., Aspirin">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medDosage">Dosage</label>
+                        <input type="text" id="medDosage" required placeholder="e.g., 1 tablet">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medTime">Time</label>
+                        <input type="time" id="medTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medFrequency">Frequency</label>
+                        <select id="medFrequency" required>
+                            <option value="daily">Daily</option>
+                            <option value="twice">Twice Daily</option>
+                            <option value="thrice">Three Times Daily</option>
+                            <option value="weekly">Weekly</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Medicine</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>My Medicines</h3>
+                <div id="medList" class="med-list"></div>
+            </div>
+        </section>
+
+        <!-- Health Tracking Section -->
+        <section id="health" class="section">
+            <h2>❤️ Health Tracker</h2>
+            
+            <div class="card">
+                <h3>Log Health Data</h3>
+                <form id="healthForm" class="form">
+                    <div class="form-group">
+                        <label for="healthType">What to record?</label>
+                        <select id="healthType" required>
+                            <option value="">Select...</option>
+                            <option value="bp">Blood Pressure</option>
+                            <option value="sugar">Blood Sugar</option>
+                            <option value="temp">Temperature</option>
+                            <option value="weight">Weight</option>
+                            <option value="heart">Heart Rate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="bpFields" style="display: none;">
+                        <label>Blood Pressure (mmHg)</label>
+                        <div class="bp-inputs">
+                            <input type="number" id="systolic" placeholder="Systolic">
+                            <span>/</span>
+                            <input type="number" id="diastolic" placeholder="Diastolic">
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="singleValueField" style="display: none;">
+                        <label id="singleValueLabel">Value</label>
+                        <input type="number" id="healthValue" step="0.1">
+                        <span id="unitLabel"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="healthNotes">Notes (optional)</label>
+                        <textarea id="healthNotes" rows="3" placeholder="Any symptoms or observations..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Record</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Health History</h3>
+                <div id="healthHistory" class="health-history"></div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <h2>⚙️ Settings</h2>
+            
+            <div class="card">
+                <h3>Emergency Contact</h3>
+                <form id="emergencyForm" class="form">
+                    <div class="form-group">
+                        <label for="contactName">Contact Name</label>
+                        <input type="text" id="contactName" required placeholder="e.g., Son/Daughter Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" required placeholder="e.g., +91 98765 43210">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactRelation">Relationship</label>
+                        <input type="text" id="contactRelation" placeholder="e.g., Son, Daughter, Caregiver">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Contact</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Notification Settings</h3>
+                <div class="settings-option">
+                    <label class="switch">
+                        <input type="checkbox" id="soundAlerts" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span>Sound Alerts</span>
+                </div>
+
+                <div class="settings-option">
+                    <label class="switch">
+                        <input type="checkbox" id="reminderNotifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span>Medication Reminders</span>
+                </div>
+            </div>
+
+            <div class="card danger-zone">
+                <h3>⚠️ Data Management</h3>
+                <button class="btn btn-danger" id="clearAllData">Clear All Data</button>
+                <p class="small-text">This will delete all medications and health records.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Emergency Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content emergency-modal">
+            <h2>🚨 EMERGENCY ALERT SENT!</h2>
+            <p class="large-text">Calling emergency contact...</p>
+            <div id="emergencyContactInfo" class="emergency-contact-display"></div>
+            <button class="btn btn-large" id="closeEmergencyModal">Close</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/medications.js"></script>
+    <script src="js/health.js"></script>
+    <script src="js/emergency.js"></script>
+</body>
+</html>
